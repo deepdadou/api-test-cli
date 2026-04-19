@@ -1,0 +1,58 @@
+name: JSONPlaceholder API Tests
+description: Integration tests against public JSONPlaceholder API
+tests:
+  - name: GET All Posts
+    request:
+      method: GET
+      url: "https://jsonplaceholder.typicode.com/posts"
+    assertions:
+      - status: 200
+      - jsonPath: $[0].id exists
+      - header: Content-Type contains application/json
+
+  - name: GET Single Post
+    request:
+      method: GET
+      url: "https://jsonplaceholder.typicode.com/posts/1"
+    assertions:
+      - status: 200
+      - jsonPath: $.id equals 1
+      - jsonPath: $.title exists
+      - responseTime: < 2000
+
+  - name: POST Create Post
+    request:
+      method: POST
+      url: "https://jsonplaceholder.typicode.com/posts"
+      headers:
+        Content-Type: application/json
+      body:
+        title: foo
+        body: bar
+        userId: 1
+    assertions:
+      - status: 201
+      - jsonPath: $.id exists
+      - jsonPath: $.title equals "foo"
+
+  - name: PUT Update Post
+    request:
+      method: PUT
+      url: "https://jsonplaceholder.typicode.com/posts/1"
+      headers:
+        Content-Type: application/json
+      body:
+        id: 1
+        title: updated
+        body: updated body
+        userId: 1
+    assertions:
+      - status: 200
+      - jsonPath: $.title equals "updated"
+
+  - name: DELETE Post
+    request:
+      method: DELETE
+      url: "https://jsonplaceholder.typicode.com/posts/1"
+    assertions:
+      - status: 200

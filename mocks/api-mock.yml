@@ -1,0 +1,60 @@
+# Mock server configuration
+port: 3001
+
+routes:
+  - method: GET
+    path: /users
+    response:
+      status: 200
+      body:
+        data:
+          - id: 1
+            name: Alice
+            email: alice@example.com
+          - id: 2
+            name: Bob
+            email: bob@example.com
+        total: 2
+
+  - method: GET
+    path: /users/:id
+    response:
+      status: 200
+      body:
+        id: ":id"
+        name: Alice
+        email: alice@example.com
+        role: admin
+
+  - method: POST
+    path: /users
+    response:
+      status: 201
+      body:
+        id: 3
+        name: Charlie
+        email: charlie@example.com
+        created: true
+
+  - method: PUT
+    path: /users/:id
+    response:
+      status: 200
+      body:
+        id: ":id"
+        name: Updated User
+        updated: true
+
+  - method: DELETE
+    path: /users/:id
+    response:
+      status: 204
+      body: null
+
+  - method: GET
+    path: /error
+    response:
+      status: 500
+      body:
+        error: Internal Server Error
+        code: ERR_500
